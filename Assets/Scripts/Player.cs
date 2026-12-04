@@ -14,8 +14,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float speed = 5.0f; //1秒間に3D空間を1移動する
+
         var inputValue = _inputMove.ReadValue<Vector2>();
-        var direction = new Vector3(inputValue.x, 0, 0).normalized * 0.1f;
+        var direction = new Vector3(inputValue.x, 0, 0).normalized * speed * Time.deltaTime;
         this.transform.Translate(direction, Space.World);
     }
 
